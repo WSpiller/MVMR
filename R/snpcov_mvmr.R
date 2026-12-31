@@ -37,8 +37,11 @@ snpcov_mvmr <- function(Gs, Xs) {
   sigmalist <- vector("list", length(Gs[1, ]))
 
   for (i in seq_along(Gs[1, ])) {
+    # The regressions include an intercept, so G is centred here
+    G <- Gs[, i] - mean(Gs[, i])
+
     sigma_mattemp <- matrix(
-      ((t(Gs[, i]) %*% Gs[, i])^-1) / length(Gs[, i]),
+      ((t(G) %*% G)^-1) / length(G),
       ncol = length(Xs[1, ]),
       nrow = length(Xs[1, ])
     )
