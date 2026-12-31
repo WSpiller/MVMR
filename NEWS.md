@@ -1,3 +1,7 @@
+# MVMR 0.4.10
+
+* `snpcov_mvmr()` now centres each genotype before computing the variance of its association, to match the intercept included in the regressions since version 0.4.3. Unless the genotypes were already centred, the covariance matrices were too small, by an amount that depended on which allele was counted. This made the conditional F-statistics from `strength_mvmr()` too large, and slightly increased the Q-statistics from `pleiotropy_mvmr()`.
+
 # MVMR 0.4.9
 
 * `strength_mvmr()` now divides the conditional Q-statistic by L - (K - 1), where L is the number of variants and K the number of exposures, as in Equation 7 of Sanderson, Spiller and Bowden (2021, <https://doi.org/10.1002/sim.9133>). It previously divided by L, which slightly understated the conditional F-statistics.
